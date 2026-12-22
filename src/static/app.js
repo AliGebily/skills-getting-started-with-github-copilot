@@ -72,7 +72,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 messageDiv.textContent = result.message;
                 messageDiv.className = "success";
                 messageDiv.classList.remove("hidden");
+                const selectedActivity = activitySelect.value;
                 await fetchActivities();
+                activitySelect.value = selectedActivity;
               } catch (error) {
                 removeButton.disabled = false;
                 messageDiv.textContent = error.message || "Failed to remove participant. Please try again.";

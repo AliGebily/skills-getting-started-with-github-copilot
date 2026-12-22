@@ -51,10 +51,34 @@ activities = {
         "max_participants": 18,
         "participants": []
     },
+    "Basketball Team": {
+        "description": "Practice basketball fundamentals and compete in school games",
+        "schedule": "Mondays and Thursdays, 4:00 PM - 5:30 PM",
+        "max_participants": 20,
+        "participants": []
+    },
+    "Track and Field": {
+        "description": "Train in running, jumping, and throwing events",
+        "schedule": "Tuesdays and Fridays, 3:30 PM - 5:00 PM",
+        "max_participants": 24,
+        "participants": []
+    },
     "Art Club": {
         "description": "Explore drawing, painting, and other visual art techniques",
         "schedule": "Mondays, 3:30 PM - 5:00 PM",
         "max_participants": 15,
+        "participants": []
+    },
+    "Photography Club": {
+        "description": "Learn composition and tell stories through photography",
+        "schedule": "Wednesdays, 3:30 PM - 5:00 PM",
+        "max_participants": 14,
+        "participants": []
+    },
+    "Music Ensemble": {
+        "description": "Collaborate with fellow musicians and perform together",
+        "schedule": "Tuesdays, 3:30 PM - 5:00 PM",
+        "max_participants": 18,
         "participants": []
     },
     "Drama Club": {
@@ -73,6 +97,18 @@ activities = {
         "description": "Conduct experiments and explore science beyond the classroom",
         "schedule": "Fridays, 3:30 PM - 4:30 PM",
         "max_participants": 18,
+        "participants": []
+    },
+    "Math Club": {
+        "description": "Solve challenging puzzles and explore mathematical ideas",
+        "schedule": "Mondays, 3:30 PM - 4:30 PM",
+        "max_participants": 16,
+        "participants": []
+    },
+    "Robotics Club": {
+        "description": "Design, build, and program robots for friendly challenges",
+        "schedule": "Wednesdays, 3:30 PM - 5:00 PM",
+        "max_participants": 16,
         "participants": []
     }
 }
@@ -104,3 +140,17 @@ def signup_for_activity(activity_name: str, email: str):
     # Add student
     activity["participants"].append(email)
     return {"message": f"Signed up {email} for {activity_name}"}
+
+
+@app.delete("/activities/{activity_name}/signup")
+def remove_from_activity(activity_name: str, email: str):
+    """Remove a student from an activity"""
+    if activity_name not in activities:
+        raise HTTPException(status_code=404, detail="Activity not found")
+
+    activity = activities[activity_name]
+    if email not in activity["participants"]:
+        raise HTTPException(status_code=404, detail="Student is not signed up for this activity")
+
+    activity["participants"].remove(email)
+    return {"message": f"Removed {email} from {activity_name}"}
